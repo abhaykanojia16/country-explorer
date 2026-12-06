@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Country Explorer: search and explore countries using the REST Countries API.">
+  <title>Country Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <h1>🌍 Country Explorer</h1>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Search and filters">
+      <input type="search" id="searchInput" placeholder="Search a country (e.g. India, Japan)..." aria-label="Search countries" autocomplete="off">
+
+      <select id="regionSelect" aria-label="Filter by region">
+        <option value="all">All regions</option>
+        <option value="Africa">Africa</option>
+        <option value="Americas">Americas</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="Oceania">Oceania</option>
+        <option value="Antarctic">Antarctic</option>
+      </select>
+
+      <select id="sortSelect" aria-label="Sort countries">
+        <option value="name-asc">Name (A to Z)</option>
+        <option value="name-desc">Name (Z to A)</option>
+        <option value="pop-desc">Population (high to low)</option>
+        <option value="pop-asc">Population (low to high)</option>
+      </select>
+
+      <button id="favToggle" class="chip-btn" aria-pressed="false">♥ Favorites only</button>
+    </section>
+
+    <p id="notice" class="notice" hidden></p>
+
+    <p id="resultCount" class="result-count" aria-live="polite"></p>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="grid" class="grid" aria-label="Countries"></section>
+  </main>
+
+  <!-- Detail modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Data from <a href="https://restcountries.com" target="_blank" rel="noopener">REST Countries API</a> · Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <script src="countries-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
